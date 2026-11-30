@@ -55,9 +55,9 @@ export default defineConfig({
             const sourcePath = path.join('dist', file);
             const destPath = path.join(dataDir, file);
 
-            // Only copy .gz files and .html files
+            // Only copy .gz, .html and .png files (PNGs are the home-screen/favicon icons)
             if (fs.statSync(sourcePath).isFile() &&
-                (file.endsWith('.gz') || file.endsWith('.html'))) {
+                (file.endsWith('.gz') || file.endsWith('.html') || file.endsWith('.png'))) {
               fs.copyFileSync(sourcePath, destPath);
               copiedCount++;
             }
