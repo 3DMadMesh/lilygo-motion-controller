@@ -5,6 +5,7 @@
 #include "../LimitSwitch/LimitSwitch.h"
 #include "../ClosedLoopController/ClosedLoopController.h"
 #include "util.h"
+#include "IconPng.h"
 #include <Arduino.h>
 
 // Global instance
@@ -147,6 +148,13 @@ void WebServerClass::setupRoutes()
     server.serveStatic("/", SPIFFS, "/")
         .setDefaultFile("index.html")
         .setCacheControl("no-cache, no-store, must-revalidate");
+
+    // Home screen icon, served from flash (doesn't fit in SPIFFS)
+    server.on("/icon.png", HTTP_GET, [](AsyncWebServerRequest *request)
+              {
+        AsyncWebServerResponse *response = request->beginResponse(200, "image/png", ICON_PNG, ICON_PNG_LEN);
+        response->addHeader("Cache-Control", "public, max-age=604800");
+        request->send(response); });
 
     // Read-only REST API endpoints (monitoring/debugging only)
     // For control operations, use WebSocket interface at /ws
